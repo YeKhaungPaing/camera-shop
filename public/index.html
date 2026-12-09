@@ -53,7 +53,7 @@ nav a.on{color:#fff;background:#2c3138}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#shop"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="6" fill="#ff5a1f"/><g stroke="#fff" stroke-width="2"><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></g></svg>Fieldstop Camera Co.</a>
-  <nav id="nav"><a href="#shop">Shop</a><a href="#trade">Trade in</a><a href="#status">Order status</a><a href="#admin">Admin</a><a href="#about">About</a></nav>
+  <nav id="nav"><a href="#shop">Shop</a><a href="#trade">Trade in</a><a href="#status">Order status</a><a href="#admin">Admin</a></nav>
   <button class="cartbtn" id="cartbtn">Cart <b id="ccount">0</b></button>
 </div></header>
 
@@ -87,7 +87,6 @@ nav a.on{color:#fff;background:#2c3138}
     <rect x="70" y="92" width="84" height="40" rx="6" fill="#0d1014" stroke="#8d949c" stroke-width="3"/><rect x="78" y="99" width="30" height="26" rx="3" fill="#2f4aa8" opacity=".7"/>
     <rect x="400" y="92" width="50" height="30" rx="5" fill="#0d1014" stroke="#8d949c" stroke-width="3"/>
     <circle cx="270" cy="190" r="104" fill="#1a1d21"/><circle cx="270" cy="190" r="96" fill="#2c3138"/>
-    
     <circle cx="270" cy="190" r="84" fill="#111418" stroke="#59606a" stroke-width="4"/>
     <circle cx="270" cy="190" r="62" fill="url(#glass)"/>
     <circle cx="250" cy="168" r="16" fill="#fff" opacity=".25"/><circle cx="292" cy="214" r="6" fill="#fff" opacity=".18"/>
@@ -229,29 +228,6 @@ td input,td select{min-height:36px;padding:6px 8px;font-size:15px}
   <div id="a-orders"></div><div id="a-trades" hidden></div><div id="a-inv" hidden></div>
 </div></section>
 
-<!-- ABOUT -->
-<style>
-.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
-.hgrid ul{margin:8px 0 0;padding-left:18px}.hgrid li{margin:4px 0}
-.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-@media(max-width:700px){.grades{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="v-about" class="band" hidden><div class="wrap">
-  <h2>How we grade</h2>
-  <div class="grades">
-    <div class="panel"><span class="grade">LIKE NEW</span><p class="small" style="margin:6px 0 0">No visible wear. Low shutter count. Usually with original box.</p></div>
-    <div class="panel"><span class="grade">EXCELLENT</span><p class="small" style="margin:6px 0 0">Light marks from normal use. Glass clean. Fully working.</p></div>
-    <div class="panel"><span class="grade">GOOD</span><p class="small" style="margin:6px 0 0">Visible wear on the body. Glass and function unaffected.</p></div>
-  </div>
-  <h2 style="margin-top:36px">About this project</h2>
-  <p class="muted" style="max-width:68ch">A complete storefront for an independent used-camera shop: a filterable catalogue with graded listings, cart and US checkout, a trade-in quote flow with photo uploads, and an admin dashboard for orders, tracking and inventory.</p>
-  <div class="hgrid">
-    <div class="panel"><h3>For shoppers</h3><ul><li>Filter by category, brand and condition</li><li>Spec sheet and condition notes for every item</li><li>US shipping options, free over $99</li><li>Order and trade-in status lookup</li></ul></div>
-    <div class="panel"><h3>For the store</h3><ul><li>Orders with status and tracking numbers</li><li>Trade-in quotes with customer photos</li><li>Edit prices and stock in place</li><li>Instant alerts for new orders and trade-ins</li></ul></div>
-    <div class="panel"><h3>Stack</h3><ul><li>Lightweight Node server, no build step</li><li>Deploys from GitHub to Railway or Render</li><li>Ready for card payments and a database</li><li>Fast on phones</li></ul></div>
-  </div>
-</div></section>
-
 <style>
 .foot{background:var(--graph);color:#b9c0c8;padding:26px max(5vw,16px);font-size:14px}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -311,7 +287,7 @@ const art=p=>{const sil=p.fin==='silver',b=sil?'#d9dde2':'#2a2e34',l='#15181c';
  <circle cx="${dslr?92:100}" cy="84" r="34" fill="#1a1d21"/><circle cx="${dslr?92:100}" cy="84" r="26" fill="#2c3138" stroke="#59606a" stroke-width="3"/><circle cx="${dslr?92:100}" cy="84" r="17" fill="#1b2a66"/><circle cx="${dslr?88:96}" cy="79" r="5" fill="#fff" opacity=".3"/><circle cx="158" cy="94" r="4" fill="#ff5a1f"/></svg>`};
 
 /* routing */
-const views=['shop','trade','status','admin','about'];
+const views=['shop','trade','status','admin'];
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'shop';views.forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='shop';$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v==='admin')renderAdmin();try{scrollTo(0,0)}catch(e){}};
 addEventListener('hashchange',route);
 
